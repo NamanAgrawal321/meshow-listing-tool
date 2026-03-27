@@ -216,6 +216,23 @@ async def get_listings():
 async def root():
     return {"message": "Meesho Catalog Automation API", "version": "1.0.0"}
 
+@api_router.get("/download-extension")
+async def download_extension():
+    """Download the Chrome extension as a ZIP file"""
+    from fastapi.responses import FileResponse
+    import os
+    
+    zip_path = "/app/meesho-extension.zip"
+    
+    if not os.path.exists(zip_path):
+        raise HTTPException(status_code=404, detail="Extension package not found")
+    
+    return FileResponse(
+        zip_path,
+        media_type="application/zip",
+        filename="meesho-extension.zip"
+    )
+
 # Include the router in the main app
 app.include_router(api_router)
 

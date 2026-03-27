@@ -1,0 +1,237 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║               📦 MEESHO CATALOG AUTOMATION EXTENSION                     ║
+║                     Installation Package Ready                           ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+🎯 HOW TO INSTALL THE EXTENSION IN CHROME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: DOWNLOAD THE EXTENSION
+-------------------------------
+Option A - Via Web Browser:
+1. Open: https://meesho-smart-catalog.preview.emergentagent.com/download.html
+2. Click "Download Extension ZIP" button
+3. Save file to your Downloads folder
+
+Option B - Direct API Download:
+1. Open: https://meesho-smart-catalog.preview.emergentagent.com/api/download-extension
+2. ZIP file will download automatically
+
+Option C - If you have server access:
+1. The ZIP file is already created at: /app/meesho-extension.zip
+2. Download this file to your local computer
+
+
+STEP 2: EXTRACT THE ZIP FILE
+-----------------------------
+1. Locate downloaded file: meesho-extension.zip
+2. Right-click → "Extract All..." or "Extract Here"
+3. Choose a location (Desktop recommended)
+4. After extraction, you'll see a folder named "extension"
+
+
+STEP 3: VERIFY EXTRACTED FILES
+-------------------------------
+Open the "extension" folder and confirm you see:
+
+  ✅ manifest.json
+  ✅ popup.html
+  ✅ popup.css
+  ✅ popup.js
+  ✅ content.js
+  ✅ background.js
+  ✅ icons/
+     ├── icon16.png
+     ├── icon48.png
+     └── icon128.png
+
+⚠️ If any files are missing, re-download the ZIP file!
+
+
+STEP 4: LOAD EXTENSION IN CHROME
+---------------------------------
+1. Open Google Chrome
+
+2. Go to Extensions Page:
+   • Type in address bar: chrome://extensions/
+   • Press Enter
+
+3. Enable Developer Mode:
+   • Look for toggle switch in TOP-RIGHT corner
+   • Click to turn ON (should turn blue)
+   • New buttons will appear
+
+4. Click "Load unpacked" button
+
+5. IMPORTANT - Select the CORRECT folder:
+   
+   ✅ CORRECT:
+   Navigate to: Desktop/extension/
+   (This folder should DIRECTLY contain manifest.json)
+   
+   ❌ WRONG:
+   Don't select: Desktop/meesho-extension/
+   Don't select the ZIP file itself
+
+6. Click "Select Folder"
+
+
+STEP 5: VERIFY INSTALLATION SUCCESS
+------------------------------------
+After loading, you should see:
+
+  ✅ Extension card appears in chrome://extensions/
+  ✅ Name: "Meesho Catalog Automation"
+  ✅ Version: 1.0.0
+  ✅ Status: No errors or warnings
+  ✅ Extension icon appears in toolbar (may need to pin)
+
+
+STEP 6: PIN EXTENSION TO TOOLBAR
+---------------------------------
+1. Look for puzzle piece icon 🧩 in Chrome toolbar
+2. Click it
+3. Find "Meesho Catalog Automation"
+4. Click the pin icon 📌 next to it
+5. Extension icon now visible in toolbar
+
+
+STEP 7: TEST THE EXTENSION
+---------------------------
+1. Click the extension icon in toolbar
+2. Popup window opens (420px × 500px)
+3. You should see:
+   • "Catalog AI" header
+   • "Powered by Gemini" badge
+   • Upload dropzone with rose border
+   • "Drop product image here" text
+
+SUCCESS! Extension is ready to use! 🎉
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚨 TROUBLESHOOTING COMMON ERRORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ERROR: "Manifest file is missing or unreadable"
+───────────────────────────────────────────────
+CAUSE: You selected the wrong folder
+
+FIX:
+1. Make sure you select the "extension" folder
+2. This folder must DIRECTLY contain manifest.json
+3. Don't select the parent folder or ZIP file
+
+Correct folder structure:
+  extension/
+  ├── manifest.json  ← This file must be here!
+  ├── popup.html
+  └── ...
+
+
+ERROR: "Failed to load extension"
+──────────────────────────────────
+CAUSE: Files are corrupted or incomplete
+
+FIX:
+1. Delete the extracted folder
+2. Re-download the ZIP file
+3. Extract again
+4. Verify all files are present
+
+
+ERROR: Extension icon not showing in toolbar
+─────────────────────────────────────────────
+FIX:
+1. Click puzzle icon 🧩 in Chrome toolbar
+2. Find "Meesho Catalog Automation"
+3. Click pin icon 📌
+
+
+ERROR: Popup not opening when clicking icon
+────────────────────────────────────────────
+FIX:
+1. Right-click extension icon
+2. Select "Inspect popup"
+3. Check console for errors
+4. If popup.html missing, re-download extension
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ HOW TO USE THE EXTENSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. UPLOAD PRODUCT IMAGE
+   • Click extension icon
+   • Drag & drop image OR click to browse
+   • Supports: JPG, PNG, WEBP (max 5MB)
+
+2. GENERATE SEO CONTENT
+   • Click "Generate SEO Content" button
+   • Wait 3-8 seconds for AI analysis
+   • Gemini 3 Flash analyzes image
+
+3. REVIEW RESULTS
+   • SEO Title (60-80 characters)
+   • SEO Description (200-300 words)
+   • Product attributes (color, material, etc.)
+   • Price suggestion (min/max/recommended)
+   • Top keywords for Meesho
+
+4. EDIT CONTENT (Optional)
+   • Click in title field to edit
+   • Edit description as needed
+   • Character counters show limits
+
+5. AUTO-FILL MEESHO FORM
+   • Open Meesho Seller Panel (new tab)
+   • Go to catalog creation page
+   • Return to extension popup
+   • Click "Auto-Fill Meesho Form"
+   • Form fields populate automatically
+
+6. SUBMIT TO MEESHO
+   • Review auto-filled form
+   • Make any final adjustments
+   • Submit catalog listing
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Download Links:
+  • Web Download: https://meesho-smart-catalog.preview.emergentagent.com/download.html
+  • Direct API: https://meesho-smart-catalog.preview.emergentagent.com/api/download-extension
+  • Demo Page: https://meesho-smart-catalog.preview.emergentagent.com/extension-demo.html
+
+Documentation:
+  • Full Guide: /app/CHROME_EXTENSION_INSTALL_GUIDE.md
+  • Quick Start: /app/QUICK_START.md
+  • Project Summary: /app/PROJECT_SUMMARY.md
+
+Extension Features:
+  • AI image analysis (Gemini 3 Flash)
+  • SEO title generation (keyword-rich)
+  • SEO description (conversion-focused)
+  • Smart price suggestion (INR)
+  • Keyword extraction (25+ keywords)
+  • One-click auto-fill for Meesho
+
+System Requirements:
+  • Google Chrome 88+ or Edge 88+
+  • Internet connection for AI analysis
+  • Meesho seller account (for auto-fill)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Need more help? Check the full installation guide at:
+/app/CHROME_EXTENSION_INSTALL_GUIDE.md
+
+Happy listing! 🚀

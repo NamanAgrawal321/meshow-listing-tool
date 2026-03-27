@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Meesho Extension</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #e11d48, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .download-box {
+      background: linear-gradient(135deg, #e11d48, #9333ea);
+      padding: 30px;
+      border-radius: 12px;
+      margin: 30px 0;
+      text-align: center;
+    }
+    .download-btn {
+      background: white;
+      color: #e11d48;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      display: inline-block;
+      margin-top: 16px;
+      transition: transform 0.2s;
+    }
+    .download-btn:hover {
+      transform: scale(1.05);
+    }
+    .steps {
+      margin-top: 30px;
+    }
+    .step {
+      background: rgba(255,255,255,0.05);
+      border-left: 4px solid #e11d48;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+    .step h3 {
+      color: #f472b6;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .step p {
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    code {
+      background: rgba(225,29,72,0.2);
+      color: #fda4af;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    .warning {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .warning h4 {
+      color: #fca5a5;
+      margin-bottom: 8px;
+    }
+    .success {
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .success h4 {
+      color: #86efac;
+      margin-bottom: 8px;
+    }
+    ul {
+      margin-left: 20px;
+      color: #cbd5e1;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Download Meesho Catalog Extension</h1>
+    <p style="color: #cbd5e1; margin-bottom: 20px;">
+      Follow these steps to install the Chrome extension on your local machine.
+    </p>
+
+    <div class="download-box">
+      <h2 style="margin-bottom: 12px;">Step 1: Download Extension</h2>
+      <p style="color: rgba(255,255,255,0.9);">Click the button below to download the extension files</p>
+      <a href="/download-extension" class="download-btn">⬇️ Download Extension ZIP</a>
+    </div>
+
+    <div class="warning">
+      <h4>⚠️ Common Error: "Manifest file is missing or unreadable"</h4>
+      <p style="color: #cbd5e1;">This error occurs when you select the <strong>wrong folder</strong>. You must select the folder that directly contains <code>manifest.json</code></p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>Step 2: Extract the ZIP File</h3>
+        <p>
+          • Right-click the downloaded <code>meesho-extension.zip</code><br>
+          • Select "Extract All..." or "Extract Here"<br>
+          • Remember the location (e.g., Desktop or Downloads)
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Step 3: Open Chrome Extensions Page</h3>
+        <p>
+          • Type <code>chrome://extensions/</code> in Chrome address bar<br>
+          • Press Enter<br>
+          • Toggle <strong>"Developer mode"</strong> ON (top-right corner)
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Step 4: Load the Extension (IMPORTANT!)</h3>
+        <p>
+          • Click <strong>"Load unpacked"</strong> button<br>
+          • Navigate to where you extracted the ZIP<br>
+          • Select the <code>extension</code> folder (the one containing <code>manifest.json</code>)<br>
+          • Click "Select Folder"
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Step 5: Verify Installation</h3>
+        <p>
+          • Extension card should appear with name "Meesho Catalog Automation"<br>
+          • No errors shown<br>
+          • Extension icon appears in Chrome toolbar
+        </p>
+      </div>
+    </div>
+
+    <div class="success">
+      <h4>✅ What You Should See After Extracting</h4>
+      <ul>
+        <li><code>manifest.json</code></li>
+        <li><code>popup.html</code></li>
+        <li><code>popup.css</code></li>
+        <li><code>popup.js</code></li>
+        <li><code>content.js</code></li>
+        <li><code>background.js</code></li>
+        <li><code>icons/</code> folder with 3 PNG files</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <h4>🎯 Which Folder to Select?</h4>
+      <p style="color: #cbd5e1; margin-top: 8px;">
+        <strong style="color: #86efac;">✅ CORRECT:</strong> Select the folder named <code>extension</code> that contains <code>manifest.json</code><br><br>
+        <strong style="color: #fca5a5;">❌ WRONG:</strong> Don't select the ZIP file or the parent folder
+      </p>
+    </div>
+
+    <p style="color: #94a3b8; margin-top: 30px; text-align: center;">
+      Need help? Read the full guide: <code>/app/CHROME_EXTENSION_INSTALL_GUIDE.md</code>
+    </p>
+  </div>
+</body>
+</html>
