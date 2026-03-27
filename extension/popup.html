@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meesho Catalog Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="extension-wrapper">
+    <!-- Header -->
+    <div class="sticky-header">
+      <div class="header-content">
+        <div class="header-title">
+          <svg class="sparkle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+          </svg>
+          <h1>Catalog AI</h1>
+        </div>
+        <div class="badge-ai">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="8"/>
+          </svg>
+          <span>Powered by Gemini</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      
+      <!-- Upload Section -->
+      <div id="upload-section">
+        <div class="upload-dropzone" id="upload-dropzone" data-testid="upload-dropzone">
+          <svg class="upload-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <div class="upload-text">
+            <h3>Drop product image here</h3>
+            <p>or click to browse</p>
+          </div>
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </div>
+        <p class="upload-hint">Supports JPG, PNG, WEBP (Max 5MB)</p>
+      </div>
+
+      <!-- Preview Section (Hidden Initially) -->
+      <div id="preview-section" style="display: none;">
+        <div class="preview-card">
+          <div class="preview-header">
+            <h3>Product Image</h3>
+            <button class="btn-ghost" id="change-image-btn" data-testid="change-image-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Change
+            </button>
+          </div>
+          <img id="preview-image" class="preview-img" src="" alt="Product preview">
+        </div>
+
+        <button class="btn-ai-magic" id="analyze-btn" data-testid="generate-seo-button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+          </svg>
+          <span>Generate SEO Content</span>
+        </button>
+      </div>
+
+      <!-- Loading Section -->
+      <div id="loading-section" style="display: none;">
+        <div class="loading-card">
+          <div class="loading-spinner"></div>
+          <h3>AI is analyzing...</h3>
+          <p>Detecting attributes, generating SEO content</p>
+          <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="results-section" style="display: none;">
+        <div class="results-card">
+          <div class="section-header">
+            <label class="field-label">SEO Title</label>
+            <span class="char-count" id="title-count">0 / 80</span>
+          </div>
+          <input type="text" class="input-field" id="seo-title" data-testid="title-input" placeholder="SEO optimized title...">
+        </div>
+
+        <div class="results-card">
+          <div class="section-header">
+            <label class="field-label">SEO Description</label>
+            <span class="char-count" id="desc-count">0 / 500</span>
+          </div>
+          <textarea class="textarea-field" id="seo-description" data-testid="description-textarea" rows="6" placeholder="Conversion-focused description..."></textarea>
+        </div>
+
+        <div class="results-card">
+          <label class="field-label">Category & Attributes</label>
+          <div class="attributes-grid" id="attributes-grid"></div>
+        </div>
+
+        <div class="results-card">
+          <label class="field-label">Price Suggestion</label>
+          <div class="price-container">
+            <div class="price-item">
+              <span class="price-label">Range</span>
+              <span class="price-value" id="price-range">₹0 - ₹0</span>
+            </div>
+            <div class="price-item-primary">
+              <span class="price-label">Recommended</span>
+              <span class="price-value-large" id="price-recommended">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-card">
+          <label class="field-label">Top Keywords</label>
+          <div class="keywords-container" id="keywords-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer (Sticky) -->
+    <div class="sticky-footer" id="footer" style="display: none;">
+      <button class="btn-secondary" id="reset-btn" data-testid="reset-button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        Reset
+      </button>
+      <button class="btn-primary" id="autofill-btn" data-testid="auto-fill-button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        Auto-Fill Meesho Form
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
