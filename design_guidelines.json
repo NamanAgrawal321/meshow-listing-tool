@@ -1,0 +1,111 @@
+{
+  "theme": "Light",
+  "archetype": "3 (Pastel & Soft / Soft Utility - 'The Seamless Assistant')",
+  "vibe": "Approachable, optimistic, tactile, high-utility for e-commerce sellers, with a touch of editorial elegance for the AI magic.",
+  "colors": {
+    "primary": "rose-600",
+    "primary_hover": "rose-700",
+    "primary_active": "rose-800",
+    "background_base": "slate-50",
+    "surface": "white",
+    "text_primary": "slate-900",
+    "text_secondary": "slate-600",
+    "border": "slate-200",
+    "success": "emerald-600",
+    "success_bg": "emerald-50",
+    "warning": "amber-500",
+    "error": "red-600",
+    "accent_subtle": "rose-50"
+  },
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "IBM Plex Sans",
+    "heading_font_classes": "font-sans font-bold tracking-tight text-slate-900",
+    "body_font_classes": "font-sans text-slate-600 leading-relaxed",
+    "scales": {
+      "h1": "text-2xl font-black tracking-tighter",
+      "h2": "text-xl font-bold tracking-tight",
+      "h3": "text-lg font-semibold",
+      "body": "text-sm",
+      "label": "text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-slate-500"
+    }
+  },
+  "spacing_and_layout": {
+    "extension_wrapper": "w-full max-w-[420px] min-h-[500px] max-h-[600px] bg-slate-50 flex flex-col relative overflow-hidden shadow-2xl",
+    "container_padding": "p-4 sm:p-5",
+    "section_gap": "gap-4 sm:gap-5",
+    "radius_scale": {
+      "card": "rounded-xl",
+      "input": "rounded-lg",
+      "button": "rounded-lg",
+      "badge": "rounded-full"
+    },
+    "grid_strategy": "Dense, 'Control Room' style bento grid for data attributes and stats. Use 1-2 columns max due to Chrome Extension width constraints. Use flex-col heavily.",
+    "surfaces": {
+      "sticky_header": "sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-white/20 shadow-sm",
+      "sticky_footer": "sticky bottom-0 z-50 bg-white/90 backdrop-blur-xl border-t border-slate-200 p-4"
+    }
+  },
+  "components": {
+    "upload_interface": {
+      "type": "custom_html",
+      "classes": "border-2 border-dashed border-rose-300 bg-rose-50/50 hover:bg-rose-50 transition-colors rounded-xl p-8 flex flex-col items-center justify-center gap-3 text-center cursor-pointer relative overflow-hidden group",
+      "icon": "UploadCloud (lucide-react, size 32, text-rose-500, group-hover:-translate-y-1 transition-transform)"
+    },
+    "cards": {
+      "type": "shadcn_card",
+      "classes": "bg-white border border-slate-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)] rounded-xl overflow-hidden"
+    },
+    "inputs": {
+      "type": "shadcn_input",
+      "classes": "bg-white border-slate-200 rounded-lg focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:border-rose-500 text-sm h-10"
+    },
+    "buttons": {
+      "primary": "bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-[0_4px_12px_rgba(225,29,72,0.25)] transition-all rounded-lg h-10 px-4 flex items-center justify-center gap-2 active:scale-[0.98]",
+      "secondary": "bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-medium shadow-sm transition-all rounded-lg h-10 px-4 flex items-center justify-center gap-2 active:scale-[0.98]",
+      "ghost": "hover:bg-slate-100 text-slate-600 rounded-lg h-9 px-3 transition-colors",
+      "ai_magic": "bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-700 hover:to-purple-700 text-white font-semibold shadow-md transition-all rounded-lg h-10 px-4 flex items-center justify-center gap-2"
+    },
+    "badges": {
+      "success": "bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1",
+      "neutral": "bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider",
+      "ai_magic": "bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1"
+    },
+    "progress_indicator": {
+      "wrapper": "w-full bg-slate-100 rounded-full h-1.5 overflow-hidden",
+      "bar": "bg-rose-600 h-full transition-all duration-500 ease-out"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-in-out",
+    "enter": "animate-in fade-in slide-in-from-bottom-2 duration-300",
+    "skeleton": "animate-pulse bg-slate-200 rounded-md"
+  },
+  "media": {
+    "sample_product_image": "https://images.unsplash.com/photo-1704775989090-452868cbeb75?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHxmYXNoaW9uJTIwbW9kZWwlMjBzdHVkaW8lMjBjbG90aGluZ3xlbnwwfHx8fDE3NzQ2MDg1NDF8MA&ixlib=rb-4.1.0&q=85",
+    "sample_product_description": "Woman in elegant grey top and black pants - used for testing the AI analysis and attribute prediction UI."
+  },
+  "accessibility_and_testing": {
+    "focus_rings": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2",
+    "test_ids": {
+      "required": true,
+      "format": "data-testid='{kebab-case-role}'",
+      "examples": [
+        "upload-dropzone",
+        "generate-seo-button",
+        "title-input",
+        "description-textarea",
+        "auto-fill-button"
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Chrome Extension constraints: Implement the UI as a fixed-width container (max-w-[420px], min-h-[500px]). Use a scrollable middle section with sticky header and sticky footer.",
+    "2. Fonts: Install and use 'Manrope' for headings and 'IBM Plex Sans' for body text. Do not use 'Inter'. Headings must be tight tracking.",
+    "3. Use 'lucide-react' for all icons.",
+    "4. Component Usage: Use Shadcn components for inputs and forms, but customize their radius and colors as specified above. Avoid generic Shadcn Cards for creative sections like the upload area; use the custom HTML structure provided.",
+    "5. Interaction: Ensure all buttons use the 'active:scale-[0.98]' class for a tactile press effect. Hover states must have higher contrast.",
+    "6. Use the provided sample_product_image to mock the uploaded state and AI analysis preview.",
+    "7. Add 'data-testid' to all interactive elements for robust automated testing."
+  ]
+}
