@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meesho Catalog Automation - Extension Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .demo-header {
+      text-align: center;
+      color: white;
+      max-width: 800px;
+    }
+
+    .demo-header h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #e11d48, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-header p {
+      font-size: 16px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(225, 29, 72, 0.2);
+      color: #fda4af;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+    }
+
+    .extension-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chrome-bar {
+      background: #e2e8f0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .chrome-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .chrome-dot.red { background: #ef4444; }
+    .chrome-dot.yellow { background: #eab308; }
+    .chrome-dot.green { background: #22c55e; }
+
+    .chrome-title {
+      font-size: 12px;
+      color: #64748b;
+      margin-left: 8px;
+      font-weight: 500;
+    }
+
+    .instructions {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 420px;
+      color: white;
+    }
+
+    .instructions h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #f472b6;
+    }
+
+    .instructions ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .instructions li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .instructions code {
+      background: rgba(225, 29, 72, 0.2);
+      color: #fda4af;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: monospace;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #e11d48, #9333ea);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 20px;
+      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-header">
+    <div class="badge">✨ Chrome Extension Demo</div>
+    <h1>Meesho Catalog Automation</h1>
+    <p>AI-powered product listing automation for Meesho sellers. Upload image → Generate SEO content → Auto-fill catalog forms in seconds.</p>
+  </div>
+
+  <div class="extension-container">
+    <div class="chrome-bar">
+      <div class="chrome-dot red"></div>
+      <div class="chrome-dot yellow"></div>
+      <div class="chrome-dot green"></div>
+      <div class="chrome-title">Extension Popup - Catalog AI</div>
+    </div>
+    <iframe src="/extension-popup-standalone.html" width="420" height="600" frameborder="0"></iframe>
+  </div>
+
+  <div class="instructions">
+    <h3>🚀 How to Install</h3>
+    <ol>
+      <li>Open Chrome and go to <code>chrome://extensions/</code></li>
+      <li>Enable <strong>Developer mode</strong> (top-right toggle)</li>
+      <li>Click <strong>Load unpacked</strong></li>
+      <li>Select folder: <code>/app/extension</code></li>
+      <li>Click the extension icon in Chrome toolbar</li>
+      <li>Upload product image and generate SEO content!</li>
+    </ol>
+    <a href="#" class="cta-button" onclick="alert('Extension files are in /app/extension folder. Load it in Chrome as instructed above.'); return false;">📦 View Installation Guide</a>
+  </div>
+</body>
+</html>

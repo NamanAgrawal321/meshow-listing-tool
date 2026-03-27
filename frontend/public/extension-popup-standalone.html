@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meesho Catalog AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #0f172a;
+  background: #f8fafc;
+  width: 420px;
+  min-height: 500px;
+  overflow-x: hidden;
+}
+
+.extension-wrapper {
+  width: 100%;
+  max-width: 420px;
+  min-height: 500px;
+  max-height: 600px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.header-content {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sparkle-icon {
+  color: #e11d48;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.badge-ai {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-content {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.upload-dropzone {
+  border: 2px dashed #fda4af;
+  background: rgba(255, 241, 242, 0.5);
+  border-radius: 12px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+.upload-dropzone:hover {
+  background: #fff1f2;
+  border-color: #fb7185;
+}
+
+.upload-dropzone:hover .upload-icon {
+  transform: translateY(-4px);
+}
+
+.upload-icon {
+  color: #e11d48;
+  transition: transform 0.2s ease-in-out;
+}
+
+.upload-text h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.upload-text p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.upload-hint {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.demo-note {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(147, 51, 234, 0.1));
+  border: 1px solid rgba(225, 29, 72, 0.2);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.demo-note h4 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e11d48;
+  margin-bottom: 8px;
+}
+
+.demo-note p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.feature-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.feature-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff1f2;
+  color: #e11d48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-text strong {
+  font-size: 13px;
+  color: #0f172a;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.feature-text span {
+  font-size: 12px;
+  color: #64748b;
+}
+  </style>
+</head>
+<body>
+  <div class="extension-wrapper">
+    <div class="sticky-header">
+      <div class="header-content">
+        <div class="header-title">
+          <svg class="sparkle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+          </svg>
+          <h1>Catalog AI</h1>
+        </div>
+        <div class="badge-ai">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="8"/>
+          </svg>
+          <span>Powered by Gemini</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="upload-dropzone">
+        <svg class="upload-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <div class="upload-text">
+          <h3>Drop product image here</h3>
+          <p>or click to browse</p>
+        </div>
+      </div>
+      <p class="upload-hint">Supports JPG, PNG, WEBP (Max 5MB)</p>
+
+      <div class="demo-note">
+        <h4>🎯 Extension Features</h4>
+        <p>This is a preview. Install the extension in Chrome to use all features:</p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">✨</div>
+          <div class="feature-text">
+            <strong>AI Image Analysis</strong>
+            <span>Gemini detects product type, category, color, material, usage</span>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">📝</div>
+          <div class="feature-text">
+            <strong>SEO Content Generation</strong>
+            <span>Keyword-rich titles & conversion-focused descriptions for Meesho</span>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">💰</div>
+          <div class="feature-text">
+            <strong>Smart Price Suggestion</strong>
+            <span>AI recommends competitive pricing based on category (INR)</span>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <strong>One-Click Auto-Fill</strong>
+            <span>Automatically fills Meesho catalog forms with generated content</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
